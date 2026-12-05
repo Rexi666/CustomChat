@@ -87,9 +87,7 @@ public class ChatManager {
                         .replaceAll("<[^>]*>", "")
                         .replaceAll("@\\s*(here|everyone)", "");
 
-                Bukkit.getScheduler().runTaskAsynchronously(plugin, () ->
-                        webhookManager.send(finalmessage, player.getName(), player.getUniqueId().toString())
-                );
+                webhookManager.send(player, finalmessage);
             }
         });
     }
